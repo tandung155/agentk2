@@ -1,0 +1,16 @@
+node_modules
+node_modules
+.env.local
+.env.production
+.env.development
+.env.test
+.env.staging
+.env.production
+.env
+.cursor/
+.cursor
+
+# Google / third-party credentials (không đẩy lên repo)
+*credentials*.json
+*-[0-9a-f]*.json
+msnhrautomation*.json

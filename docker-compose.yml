@@ -1,0 +1,24 @@
+# Backend + API + Telegram bot.
+# Supabase: dùng script một lệnh (./scripts/start-with-supabase.sh) hoặc chạy "supabase start" rồi "docker compose up".
+# App cần SUPABASE_URL hợp lệ (http/https); mặc định trỏ tới Supabase trên host.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      # Luôn set URL hợp lệ để tránh crash "Invalid supabaseUrl". Supabase trên host (supabase start) → host.docker.internal:54321
+      - SUPABASE_URL=${SUPABASE_URL:-http://host.docker.internal:54321}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # DNS rõ ràng tránh getaddrinfo EAI_AGAIN khi gọi api.telegram.org từ trong container
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+      - 1.1.1.1
+    restart: unless-stopped
